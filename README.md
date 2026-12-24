@@ -35,7 +35,7 @@ theme ships none in its root and installs without any "Ignored" notice.
 
 - `colors.toml` — palette, with both the Omarchy 4 names and the Omarchy 3 `colorN` names
 - `backgrounds/` — the desktop wallpaper (Unsplash, Sebastian Svenson)
-- `preview.png` — screenshot of Hyprland 0.57 running kitty and btop with the configs Omarchy 4 generates from this theme (no Omarchy bar; taken in a nested session, not on an Omarchy install)
+- `preview.png` — screenshot of the theme on a real Omarchy 4.6.3 desktop (that machine also has its own glass settings for the bar and windows, which the theme does not install)
 - `hyprland.conf`, `waybar.css`, `icons.theme` (Yaru-blue-dark) — used by Omarchy 3 only
 - `keyboard.rgb` — keyboard backlight color
 - `extras/cursors.tar.zst` — WhiteSur cursors by vinceliuice (GPL-3.0)
