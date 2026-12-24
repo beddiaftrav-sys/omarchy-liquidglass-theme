@@ -28,10 +28,39 @@ mkdir -p "$ICONS_DIR"
 echo "Installing cursors into $ICONS_DIR ..."
 tar --zstd -xf "$THEME_DIR/extras/cursors.tar.zst" -C "$ICONS_DIR"
 
-if command -v omarchy-cursors >/dev/null; then
-  # Omarchy 4 picks cursors itself, uses its own icons and takes no Lua from a
-  # theme, so the cursor is the only extra that applies.
-  omarchy-cursors set "$CURSOR_THEME"
+# Omarchy 4 is told apart by its version, or by its shell when the version
+# cannot be read. (Not every Omarchy 4 release has omarchy-cursors.)
+is_omarchy_4() {
+  local major=""
+  if command -v omarchy-version >/dev/null; then
+    major=$(omarchy-version 2>/dev/null | grep -oE '[0-9]+' | head -n 1 || true)
+  fi
+  if [[ -n $major ]]; then
+    (( major >= 4 ))
+  else
+    command -v omarchy-shell >/dev/null
+  fi
+}
+
+if is_omarchy_4; then
+  # Omarchy 4 uses its own icons and takes no Lua from a theme, so the cursor
+  # is the only extra that applies.
+  if command -v omarchy-cursors >/dev/null; then
+    omarchy-cursors set "$CURSOR_THEME"
+  else
+    # No cursor command: select it for GTK apps and Hyprland now, and keep it
+    # across logins through the user's own Hyprland config.
+    HYPR_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/hypr/hyprland.lua"
+    if command -v gsettings >/dev/null; then
+      gsettings set org.gnome.desktop.interface cursor-theme "$CURSOR_THEME" 2>/dev/null || true
+    fi
+    if [[ -f $HYPR_CONFIG ]] && ! grep -q 'XCURSOR_THEME' "$HYPR_CONFIG"; then
+      printf '\n-- liquidglass-cursor\nhl.env("XCURSOR_THEME", "%s")\n' "$CURSOR_THEME" >>"$HYPR_CONFIG"
+    fi
+    if command -v hyprctl >/dev/null; then
+      hyprctl setcursor "$CURSOR_THEME" "$CURSOR_SIZE" >/dev/null 2>&1 || true
+    fi
+  fi
   echo "Done. Cursor set to $CURSOR_THEME."
   exit 0
 fi
