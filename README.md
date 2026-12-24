@@ -36,7 +36,7 @@ theme ships none in its root and installs without any "Ignored" notice.
 - `colors.toml` — palette, with both the Omarchy 4 names and the Omarchy 3 `colorN` names
 - `backgrounds/` — the desktop wallpaper (Unsplash, Sebastian Svenson)
 - `preview.png` — wallpaper preview (not a screenshot)
-- `hyprland.conf`, `waybar.css`, `icons.theme` — used by Omarchy 3 only
+- `hyprland.conf`, `waybar.css`, `icons.theme` (Yaru-blue-dark) — used by Omarchy 3 only
 - `keyboard.rgb` — keyboard backlight color
 - `extras/cursors.tar.zst` — WhiteSur cursors by vinceliuice (GPL-3.0)
 - `extras/icons.tar.zst` — Besgnulinux Paperbox Extra Colourful Glass icon themes (GPL-3.0, license inside)
