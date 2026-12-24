@@ -13,7 +13,7 @@ omarchy-theme-install https://github.com/beddiaftrav-sys/omarchy-liquidglass-the
 
 - `colors.toml` — palette; Omarchy generates the terminal, Waybar, Walker, Mako, Hyprlock, btop configs from it
 - `hyprland.conf` — accent border, 14px rounded corners, blur
-- `icons.theme` — Yaru-blue
+- `icons.theme` — Yaru-blue-dark
 - `backgrounds/` — the desktop wallpaper (Unsplash, Sebastian Svenson)
 - `preview.png` — wallpaper preview (not a screenshot)
 
